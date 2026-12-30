@@ -37,7 +37,7 @@ For alerts on changes in any individual signal column in the linked Nifty50 work
 3. Run `setupTelegramSignalAlerts` once and approve the requested permissions. It records the current values as a baseline and checks for formula or cell value changes every hour.
 4. Run `sendTelegramTestAlert` to test Telegram delivery without changing spreadsheet values. To test detection, then change a signal's source so it flips directly between BUY and SELL; leave the trigger installed and allow up to an hour for the alert.
 
-The script sends an alert only when the Anniversary High or Anniversary Low column changes directly between BUY and SELL (or SELL and BUY). Yearly Swing and Monthly Swing changes are ignored. The spreadsheet and bot credentials must be accessible to the Google account that owns the Apps Script trigger.
+The script sends an alert only when the Anniversary High or Anniversary Low column changes directly between BUY and SELL (or SELL and BUY). Each alert includes that row's Anniversary Date. Yearly Swing and Monthly Swing changes are ignored. The spreadsheet and bot credentials must be accessible to the Google account that owns the Apps Script trigger.
 
 ## Gmail
 Create an OAuth 2.0 web or desktop credential, obtain a refresh token with Gmail send scope, and set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `GMAIL_SENDER`, and `GMAIL_RECIPIENT`.

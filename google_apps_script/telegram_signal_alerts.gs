@@ -67,7 +67,8 @@ function pollSignalChanges() {
           (oldSignal === "SELL" && newSignal === "BUY")) {
         changes.push(
           `${current[key].symbol} - ${current[key].column}: ` +
-          `${oldSignal} -> ${newSignal}`
+          `${oldSignal} -> ${newSignal}\n` +
+          `Anniversary Date: ${current[key].anniversaryDate}`
         );
       }
     });
@@ -106,6 +107,10 @@ function readSignalSnapshot_(sheet) {
   if (symbolIndex === -1) {
     throw new Error("Could not find the NSE:SYMBOL column.");
   }
+  const anniversaryDateIndex = headers.indexOf("ANNIVERSARY DATE");
+  if (anniversaryDateIndex === -1) {
+    throw new Error('Could not find the "Anniversary Date" column.');
+  }
 
   const signalColumns = ALERT_CONFIG.signalHeaders.map((name) => {
     const index = headers.indexOf(name.toUpperCase());
@@ -127,6 +132,7 @@ function readSignalSnapshot_(sheet) {
         symbol,
         column: name,
         signal: (row[index] || "").trim().toUpperCase(),
+        anniversaryDate: (row[anniversaryDateIndex] || "").trim(),
       };
     });
   });
