@@ -34,8 +34,8 @@ Automatic Telegram alerts are queued when a stock transitions into BUY (and on B
 For alerts on changes in any individual signal column in the linked Nifty50 worksheet, use [google_apps_script/telegram_signal_alerts.gs](./google_apps_script/telegram_signal_alerts.gs):
 1. Open the spreadsheet and select **Extensions → Apps Script**. Paste the script into the editor and save.
 2. In **Project Settings → Script properties**, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-3. Run `setupTelegramSignalAlerts` once and approve the requested permissions. It records the current values as a baseline and checks for formula or cell value changes every hour.
-4. Run `sendTelegramTestAlert` to test Telegram delivery without changing spreadsheet values. To test detection, then change a signal's source so it flips directly between BUY and SELL; leave the trigger installed and allow up to an hour for the alert.
+3. Run `setupTelegramSignalAlerts` once and approve the requested permissions. It records the current values as a baseline and creates a daily trigger at 4:00 PM IST.
+4. Run `sendTelegramTestAlert` to test Telegram delivery without changing spreadsheet values. To test detection, then change a signal's source so it flips directly between BUY and SELL; leave the trigger installed and wait for the next 4:00 PM IST check.
 
 The script sends an alert only when the Anniversary High or Anniversary Low column changes directly between BUY and SELL (or SELL and BUY). Each alert includes that row's Anniversary Date. Yearly Swing and Monthly Swing changes are ignored. The spreadsheet and bot credentials must be accessible to the Google account that owns the Apps Script trigger.
 

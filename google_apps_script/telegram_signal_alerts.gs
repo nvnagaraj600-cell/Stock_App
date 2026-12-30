@@ -29,7 +29,10 @@ function setupTelegramSignalAlerts() {
 
   ScriptApp.newTrigger("pollSignalChanges")
     .timeBased()
-    .everyHours(1)
+    .atHour(16)
+    .nearMinute(0)
+    .everyDays(1)
+    .inTimezone("Asia/Kolkata")
     .create();
 }
 
